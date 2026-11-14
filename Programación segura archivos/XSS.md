@@ -1,0 +1,1 @@
+(_Cross-Site Scripting_) Vulnerabilidad que permite inyectar scripts maliciosos en sitios web confiables para que se ejecuten en el navegador de otros usuarios al visitar la página[cite: 112, 113].
