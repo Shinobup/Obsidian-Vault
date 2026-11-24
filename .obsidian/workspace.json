@@ -8,17 +8,17 @@
         "type": "tabs",
         "children": [
           {
-            "id": "759195ce07c0dede",
+            "id": "36ec84cbf96997fd",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 9.md",
+                "file": "Programación segura clases/Programación segura Clase 12.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Metodología de desarrollo de software Clase 9"
+              "title": "Programación segura Clase 12"
             }
           }
         ]
@@ -177,14 +177,23 @@
               "icon": "copilot-agent",
               "title": "Copilot Agent Chat"
             }
+          },
+          {
+            "id": "93b1ca1fc6022f4f",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
           }
         ],
-        "currentTab": 5
+        "currentTab": 6
       }
     ],
     "direction": "horizontal",
-    "width": 399.5,
-    "collapsed": true
+    "width": 399.5
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -199,38 +208,39 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "759195ce07c0dede",
+  "active": "36ec84cbf96997fd",
   "lastOpenFiles": [
-    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 8.md",
-    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 7.md",
-    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 6.md",
-    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 5.md",
-    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 4.md",
-    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 3.md",
-    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 2.md",
+    "CVE.md",
+    "Programación segura clases/Programación segura Clase 12.md",
+    "Programación segura clases/Programación segura Clase 9.md",
+    "Programación segura clases/Programación segura Clase 11.md",
+    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 14.md",
+    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 13.md",
+    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 12.md",
+    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 11.md",
+    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 10.md",
     "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 1.md",
+    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 2.md",
+    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 3.md",
+    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 4.md",
+    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 5.md",
+    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 6.md",
+    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 7.md",
+    "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 8.md",
     "Metodologías de desarrollo de software Clases/Metodología de desarrollo de software Clase 9.md",
+    "Programación segura clases/Programación segura Clase 8.md",
+    "Programación segura clases/Programación segura Clase 10.md",
+    "Programación segura clases/Programación segura Clase 7.md",
+    "Programación segura clases/Programación segura Clase 6.md",
+    "Programación segura clases/Programación segura Clase 4.md",
+    "Programación segura clases/Programación segura Clase 2.md",
+    "Programación segura clases/Programación segura Clase 3.md",
+    "Programación segura clases/Programación segura Clase 5.md",
     "Sin título 2.base",
     "Sin título.base",
     "Sin título 1.base",
-    "Programación segura clases/Programación segura Clase 8.md",
-    "Programación segura clases/Programación segura Clase 6.md",
-    "Programación segura clases/Programación segura Clase 7.md",
-    "Programación segura clases/Programación segura Clase 9.md",
-    "Programación segura clases/Programación segura Clase 4.md",
-    "Programación segura clases/Programación segura Clase 5.md",
-    "Programación segura clases/Programación segura Clase 2.md",
-    "Programación segura clases/Programación segura Clase 3.md",
-    "Programación segura archivos/Modelo Cascada.md",
-    "Metodologías de desarrollo de software archivos/Obsidian.md",
-    "Metodologías de desarrollo de software archivos/Ruteo.md",
     "Metodologías de desarrollo de software archivos/Prototipo UNO.pdf",
     "Metodologías de desarrollo de software archivos/Prototipo Dos.pdf",
-    "Programación segura archivos/JSON.md",
-    "Programación segura archivos/XSS.md",
-    "Programación segura archivos/XXE.md",
-    "Programación segura archivos/Inyección SQL.md",
-    "Programación segura archivos/OWASP Top 10.md",
     "Imagenes pramacion segura/Pasted image 20261027195315.png",
     "Imagenes pramacion segura/Pasted image 20261027195157.png",
     "Imagenes pramacion segura/Pasted image 20261027195103.png",
