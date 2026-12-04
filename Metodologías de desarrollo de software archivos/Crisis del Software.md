@@ -20,3 +20,6 @@ El Rol de Peter Naur y Brian Randell
 Aunque el término técnico fue acuñado en los preparativos por científicos como F.L. Bauer, **Peter Naur** (famoso científico de la computación danés y co-creador del formato Backus-Naur) y **Brian Randell** (académico británico) recopilaron, estructuraron y le dieron voz al debate. 
 
 Su reporte transformó la percepción de la programación, que dejó de verse como un "arte individual y místico" para plantear la necesidad urgente de una **verdadera disciplina de ingeniería**: la **Ingeniería de Software**. Gracias a la difusión de este documento, la industria comenzó a adoptar enfoques más lógicos y predecibles (como el ciclo de vida en cascada, la programación estructurada y la posterior gestión ágil de proyectos). 
+
+> [!info] Dónde se vio
+> **Metodología:** [[Metodología de desarrollo de software Clase 2]]

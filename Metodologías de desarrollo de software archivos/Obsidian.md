@@ -70,3 +70,6 @@ Herramienta de notas basada en Markdown y almacenamiento local que funciona como
     > Aquí va el texto explicativo.
     ```
 
+
+> [!info] Dónde se vio
+> **Metodología:** [[Metodología de desarrollo de software Clase 1]]

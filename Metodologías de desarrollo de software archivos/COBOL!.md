@@ -18,3 +18,6 @@ Características principales
 ¿Por qué sigue vigente?
 
 Aunque es un lenguaje antiguo, miles de millones de líneas de código COBOL siguen operando porque los sistemas son extremadamente estables y confiables. Cambiarlos por tecnologías modernas implica un riesgo operativo muy alto, lo que mantiene una demanda constante y salarios competitivos para los pocos especialistas que aún lo dominan. 
+
+> [!info] Dónde se vio
+> **Metodología:** [[Metodología de desarrollo de software Clase 2]]

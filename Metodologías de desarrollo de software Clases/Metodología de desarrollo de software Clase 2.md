@@ -50,3 +50,6 @@ Matriz diagnostica de las metodologias:
 
 ![[Pasted image 20261022222538.png]]
 Creo que esta imagen la vimos en el primer semestre, algo de un Ferrari
+
+> [!info] 🔀 Tema compartido con Programación Segura
+> Los modelos de ciclo de vida ([[Modelo Cascada]], [[Modelo en V]], [[Modelo Iterativo]]) también aparecen en [[Programación segura Clase 2]], y las notas de esos conceptos viven en la carpeta de Programación segura.

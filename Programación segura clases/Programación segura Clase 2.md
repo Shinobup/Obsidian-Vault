@@ -13,4 +13,7 @@ Las [[diferencias entre SCRUM y XP]]:
 
 [[Diferencias entre modelos tradicionales y agiles]].
 
-[[Ejemplos]] 
+[[Ejemplos]]
+
+> [!info] 🔀 Tema compartido con Metodología
+> Estos modelos y marcos ágiles también se ven en [[Metodología de desarrollo de software Clase 2]] (modelos de ciclo de vida) y [[Metodología de desarrollo de software Clase 14]] (ágiles). Las notas de esos conceptos viven en esta carpeta porque nacieron en esta clase; no son contenido exclusivo de Programación Segura. 

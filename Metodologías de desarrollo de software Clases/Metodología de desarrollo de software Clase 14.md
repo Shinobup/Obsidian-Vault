@@ -1,7 +1,7 @@
 # 📅 21/11/2026 - Metodología: Ágiles, El Arte de la Historia de Usuario (Scrum) y Prompting
 
 > [!abstract] Conexión con el Módulo
-> Hasta ahora veníamos de modelos pesados y lineales como [[Modelo en Cascada]] y el puente intermedio de [[RUP]] / [[MSF]]. Hoy entramos de lleno al mundo **Ágil** (ciclos cortos, entregas rápidas y foco total en el valor real). Todo el material teórico base quedó en el Drive, con foco en **XP, Scrum, Kanban y Lean**.
+> Hasta ahora veníamos de modelos pesados y lineales como [[Modelo Cascada]] y el puente intermedio de [[RUP]] / [[MSF]]. Hoy entramos de lleno al mundo **Ágil** (ciclos cortos, entregas rápidas y foco total en el valor real). Todo el material teórico base quedó en el Drive, con foco en **XP, Scrum, Kanban y Lean**.
 
 ---
 
@@ -124,3 +124,6 @@ Usando mi prompt estructurado con la ficha cerrada, se generó la solución comp
 * **Base de Datos (`schema.sql`):** Tabla `clientes` con `NOT NULL` en los 4 campos y constraints `UNIQUE` en `telefono` y `correo_electronico` para blindar la integridad a nivel de motor.
 * **Backend (`app.py`):** Endpoint `POST /api/clientes` que limpia espacios, valida campos vacíos (HTTP `400`), hace `SELECT` previos para avisar exactamente si falló el teléfono o el correo (HTTP `409`), guarda con consultas parametrizadas (protección contra SQLi) y retorna éxito (HTTP `201`).
 * **Frontend (`registro_cliente.html`):** Formulario limpio con `novalidate` y todos los inputs como `type="text"` (obedeciendo el **Criterio 5** de no validar formato), manejando el feedback visual de error y éxito con `fetch`.
+
+> [!info] 🔀 Tema compartido con Programación Segura
+> [[SCRUM]], [[Kanban]] y [[Extreme Programming (XP)]] ya se habían presentado en [[Programación segura Clase 2]]. Acá se profundizan; las notas base quedaron en la carpeta de Programación segura.
