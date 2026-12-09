@@ -54,8 +54,9 @@ Y al revés: estas notas viven en esta carpeta, pero también se tocan en Progra
 | [[Metodología de desarrollo de software Clase 15]] | Scrum 2, Prompting y OpenCode |
 | [[Metodología de desarrollo de software Clase 16]] | SDD: specs, plan y OpenCode Plan/Build |
 | [[Metodología de desarrollo de software Clase 17]] | Repaso de SDD y prompting |
-| [[Metodología de desarrollo de software Clase 18]] | Anuncio de prueba (entrega 12/12) |
+| [[Metodología de desarrollo de software Clase 18]] | Anuncio de la última evaluación (entrega 10/12) |
 | [[Metodología de desarrollo de software Clase 19]] | Trabajo en la prueba: revisión y lluvia de ideas |
+| [[Metodología de desarrollo de software Clase 20]] | Trabajo en la prueba (continuación) |
 
 ## 🧰 Otros conceptos
 

@@ -14,7 +14,7 @@
 > [[SDD]] · [[Historia de Usuario]] · [[Criterios de Aceptación]] · [[Definition of Done]]
 
 > [!danger] 📝 Recordatorio
-> La entrega de la prueba es el **sábado 12/12/2026**.
+> La entrega de la última evaluación es el **jueves 10/12/2026**.
 
 > [!tip] Próximo paso
 > Aterrizar las ideas en el formato que pide la prueba y revisar que cada una tenga criterios verificables.

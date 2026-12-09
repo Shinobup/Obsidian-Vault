@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Prueba Dos — Metodologías de Desarrollo de Software — BiblioBarrio</title>
+<style>
+  @page { size: A4; margin: 2cm 1.9cm 2cm 1.9cm; }
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.35; color: #1a1a1a; }
+  p { margin: 0 0 6pt 0; text-align: justify; }
+  h1 { font-size: 19pt; color: #1F3864; margin: 0 0 4pt 0; border-bottom: 2.5pt solid #2A9D8F; padding-bottom: 4pt; }
+  h2 { font-size: 13.5pt; color: #1F3864; margin: 16pt 0 6pt 0; border-bottom: 1pt solid #C9D6E3; padding-bottom: 2pt; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; color: #245A6B; margin: 12pt 0 4pt 0; page-break-after: avoid; }
+  h4 { font-size: 10.5pt; color: #1F3864; margin: 9pt 0 3pt 0; page-break-after: avoid; }
+  ul, ol { margin: 2pt 0 8pt 18pt; padding: 0; }
+  li { margin-bottom: 3pt; text-align: justify; }
+  table { border-collapse: collapse; width: 100%; margin: 8pt 0 10pt 0; }
+  th { background: #1F3864; color: #ffffff; font-size: 9.5pt; text-align: left; padding: 5pt 6pt; border: 0.75pt solid #1F3864; }
+  td { font-size: 9.5pt; padding: 4pt 6pt; border: 0.75pt solid #B8C6D4; vertical-align: top; }
+  tr.alt td { background: #F4F7FA; }
+  .small { font-size: 9pt; color: #555; }
+  .note { background: #EEF5F7; border-left: 3pt solid #2A9D8F; padding: 7pt 9pt; margin: 8pt 0; font-size: 9.8pt; }
+  .warn { background: #FFF6E5; border-left: 3pt solid #D99A2B; padding: 7pt 9pt; margin: 8pt 0; font-size: 9.8pt; }
+  .cover { text-align: center; padding-top: 40pt; }
+  .cover .band { background: #1F3864; height: 10pt; margin-bottom: 26pt; }
+  .cover .kicker { font-size: 11pt; letter-spacing: 3pt; color: #2A9D8F; font-weight: bold; }
+  .cover .title { font-size: 34pt; color: #1F3864; font-weight: bold; margin: 10pt 0 2pt 0; line-height: 1.05; }
+  .cover .subtitle { font-size: 15pt; color: #36506E; margin: 6pt 0 30pt 0; }
+  .cover .case { font-size: 13pt; color: #245A6B; font-style: italic; margin-bottom: 60pt; }
+  .cover table { width: 74%; margin: 0 auto; }
+  .cover td { border: none; font-size: 10.5pt; padding: 3pt 6pt; }
+  .cover td.k { text-align: right; color: #6B7C90; width: 38%; }
+  .cover td.v { text-align: left; font-weight: bold; color: #1F3864; }
+  .toc td { border: none; border-bottom: 0.5pt dotted #B8C6D4; padding: 3pt 4pt; }
+  .toc td.n { width: 8%; color: #2A9D8F; font-weight: bold; }
+  .card { border-collapse: collapse; width: 100%; margin: 6pt 0 9pt 0; page-break-inside: avoid; }
+  .card td { border: 0.75pt solid #7FA3B5; padding: 0; }
+  .card .head { background: #2A9D8F; color: #ffffff; padding: 4pt 7pt; font-size: 10.8pt; font-weight: bold; border: 0.75pt solid #2A9D8F; }
+  .card .badges { background: #2A9D8F; color: #ffffff; padding: 4pt 7pt; text-align: right; font-size: 9pt; font-weight: bold; border: 0.75pt solid #2A9D8F; white-space: nowrap; }
+  .card .body { padding: 5pt 8pt 6pt 8pt; }
+  .label { background: #E4EEF2; color: #1F3864; font-weight: bold; font-size: 9.3pt; padding: 1.5pt 5pt; margin: 4pt 0 3pt 0; }
+  .crit { margin: 0 0 2pt 0; font-size: 9.4pt; line-height: 1.22; }
+  .crit .box { color: #2A9D8F; font-weight: bold; font-size: 10.5pt; }
+  .frase { font-size: 9.7pt; margin: 1pt 0 1pt 0; line-height: 1.28; }
+  .meta { font-size: 9.1pt; margin: 1pt 0; line-height: 1.25; }
+  .pb { page-break-before: always; }
+  .avoid { page-break-inside: avoid; }
+  .tag { display: inline-block; background: #E4EEF2; color: #1F3864; font-size: 8.5pt; font-weight: bold; padding: 1pt 5pt; border: 0.5pt solid #9FB6C7; }
+</style>
+</head>
+<body>
+
+<!-- ================= PORTADA ================= -->
+<div class="cover">
+  <div class="band"></div>
+  <div class="kicker">METODOLOGÍAS DE DESARROLLO DE SOFTWARE</div>
+  <div class="title">PRUEBA DOS</div>
+  <div class="subtitle">Modelamiento de software con RUP, MSF y Scrum</div>
+  <div class="case">Caso: BiblioBarrio — biblioteca comunitaria de barrio</div>
+
+  <table>
+    <tr><td class="k">Integrantes:</td><td class="v">Álvaro Castillo · Aliro Cuevas · Alonso Gómez</td></tr>
+    <tr><td class="k">Profesor:</td><td class="v">Iván Ayala Ayala</td></tr>
+    <tr><td class="k">Asignatura:</td><td class="v">Metodologías de Desarrollo de Software (PRO204)</td></tr>
+    <tr><td class="k">Fecha de entrega:</td><td class="v">12 de diciembre de 2026</td></tr>
+  </table>
+
+  <p class="small" style="margin-top:70pt;">Documento de elaboración propia. El uso de herramientas de IA (Claude y OpenCode) se documenta en los anexos.</p>
+</div>
+
+<!-- ================= CONTENIDO ================= -->
+<h1 class="pb" style="border-bottom:2.5pt solid #2A9D8F;">Contenido</h1>
+<table class="toc">
+  <tr><td class="n">P1</td><td><b>Pregunta 1 — Resumen de las etapas de RUP y de MSF</b><br><span class="small">Fases, hitos, disciplinas, roles y comparación con XP y SDD.</span></td></tr>
+  <tr><td class="n">1.1</td><td>RUP (Rational Unified Process)</td></tr>
+  <tr><td class="n">1.2</td><td>MSF (Microsoft Solutions Framework)</td></tr>
+  <tr><td class="n">1.3</td><td>Comparación RUP vs. MSF</td></tr>
+  <tr><td class="n">1.4</td><td>RUP y MSF frente a XP y SDD</td></tr>
+  <tr><td class="n">P2</td><td><b>Pregunta 2 — Modelamiento de software bajo Scrum (BiblioBarrio)</b><br><span class="small">Antecedentes, roles, historias en formato de tarjeta cerrada, backlog, sprints y DoD.</span></td></tr>
+  <tr><td class="n">2.1</td><td>Antecedentes del proyecto y trazabilidad problema → historia</td></tr>
+  <tr><td class="n">2.2</td><td>¿Por qué Scrum para este caso?</td></tr>
+  <tr><td class="n">2.3</td><td>Roles de Scrum</td></tr>
+  <tr><td class="n">2.4</td><td>Historias de usuario (formato de tarjeta cerrada)</td></tr>
+  <tr><td class="n">2.5</td><td>Product Backlog y estimación</td></tr>
+  <tr><td class="n">2.6</td><td>Planificación de los Sprints y Burndown</td></tr>
+  <tr><td class="n">2.7</td><td>Sprint Backlog</td></tr>
+  <tr><td class="n">2.8</td><td>Eventos de Scrum</td></tr>
+  <tr><td class="n">2.9</td><td>Definition of Done (DoD)</td></tr>
+  <tr><td class="n">2.10</td><td>Riesgos y mitigación</td></tr>
+  <tr><td class="n">2.11</td><td>Conclusión</td></tr>
+  <tr><td class="n">A–D</td><td><b>Anexos</b><br><span class="small">Entrevista simulada, riesgos tecnológicos, uso de Claude Code y OpenCode, checklist de entrega.</span></td></tr>
+</table>
+
+<!-- ================= PREGUNTA 1 ================= -->
+<h1 class="pb">Pregunta 1 — Resumen de las etapas de RUP y de MSF</h1>
+
+<p>RUP y MSF son modelos de proceso <b>iterativos e incrementales</b>: ambos dividen el proyecto en etapas con un hito de cierre verificable. La diferencia está en el foco. RUP ordena el trabajo con <b>casos de uso, arquitectura y UML</b>; MSF ordena el trabajo con <b>equipo, riesgos y puesta en operación</b>. A continuación se resumen sus etapas y, al final, se comparan con <b>XP y SDD</b> para mostrar sus diferencias.</p>
+
+<h2>1.1 RUP (Rational Unified Process)</h2>
+<p>RUP es una metodología creada por Rational Software (hoy IBM). Es <b>iterativa e incremental</b>: el proyecto se divide en ciclos pequeños y en cada uno se entrega una parte funcional del sistema. Se guía por los <b>casos de uso</b>, se centra en la <b>arquitectura</b> y modela con <b>UML</b>.</p>
+
+<table>
+  <tr><th style="width:16%;">Fase</th><th style="width:56%;">Qué se hace</th><th style="width:28%;">Hito de cierre</th></tr>
+  <tr><td><b>1. Inicio</b></td><td>Se define el alcance, el objetivo, los casos de uso principales y los riesgos.</td><td>Acuerdo de alcance, costo y plazo.</td></tr>
+  <tr class="alt"><td><b>2. Elaboración</b></td><td>Se analiza el problema, se detallan los casos de uso y se define la arquitectura con un prototipo.</td><td>Arquitectura estable y riesgos principales controlados.</td></tr>
+  <tr><td><b>3. Construcción</b></td><td>Se programa y se prueba el sistema, y se preparan los manuales.</td><td>Sistema estable, listo para el usuario.</td></tr>
+  <tr class="alt"><td><b>4. Transición</b></td><td>Se entrega una versión beta, se corrigen errores y se capacita a los usuarios.</td><td>Lanzamiento oficial.</td></tr>
+</table>
+
+<p>Además de las fases, RUP organiza el trabajo en <b>disciplinas</b>, que son actividades que se ejecutan durante todo el proyecto. Lo que cambia de una fase a otra es el peso de cada disciplina.</p>
+
+<table>
+  <tr><th style="width:24%;">Disciplina</th><th style="width:52%;">En qué consiste</th><th style="width:24%;">Fase donde pesa más</th></tr>
+  <tr><td>Modelado del negocio</td><td>Entender cómo funciona hoy la organización.</td><td>Inicio</td></tr>
+  <tr class="alt"><td>Requisitos</td><td>Definir qué debe hacer el sistema (casos de uso).</td><td>Inicio y Elaboración</td></tr>
+  <tr><td>Análisis y diseño</td><td>Definir la arquitectura y los diagramas UML.</td><td>Elaboración</td></tr>
+  <tr class="alt"><td>Implementación</td><td>Programar el sistema.</td><td>Construcción</td></tr>
+  <tr><td>Pruebas</td><td>Verificar que el sistema cumple los requisitos.</td><td>Construcción</td></tr>
+  <tr class="alt"><td>Despliegue</td><td>Instalar y entregar el sistema al usuario.</td><td>Transición</td></tr>
+</table>
+
+<div class="note"><b>Idea clave:</b> RUP es iterativo, pero no desordenado. En cada iteración se hace un poco de todas las disciplinas, no una sola a la vez como en Cascada. El hito de cada fase es lo que permite saber si se puede avanzar.</div>
+
+<h2>1.2 MSF (Microsoft Solutions Framework)</h2>
+<p>MSF es un conjunto de buenas prácticas creado por Microsoft para entregar software dentro del tiempo y el presupuesto. Mezcla el modelo en <b>Cascada</b> (hitos claros) con el modelo en <b>Espiral</b> (iteraciones), propone un equipo de roles con igual voz y da mucha importancia a la <b>gestión de riesgos</b>.</p>
+
+<table>
+  <tr><th style="width:16%;">Etapa</th><th style="width:56%;">Qué se hace</th><th style="width:28%;">Hito de cierre</th></tr>
+  <tr><td><b>1. Visión</b></td><td>Se define la visión, el alcance, el equipo y los riesgos iniciales.</td><td>Visión y alcance aprobados.</td></tr>
+  <tr class="alt"><td><b>2. Planificación</b></td><td>Se planifican requisitos, diseño, recursos y calendario.</td><td>Plan del proyecto aprobado.</td></tr>
+  <tr><td><b>3. Desarrollo</b></td><td>Se construye la solución por versiones internas.</td><td>Funcionalidad completa.</td></tr>
+  <tr class="alt"><td><b>4. Estabilización</b></td><td>Se prueba, se corrigen errores y se prepara la versión beta.</td><td>Versión lista para liberar.</td></tr>
+  <tr><td><b>5. Implantación</b></td><td>Se instala en producción, se capacita y se entrega soporte.</td><td>Solución operando en producción.</td></tr>
+</table>
+
+<p>MSF también define un <b>modelo de equipo</b> donde todos los roles tienen la misma importancia y se comunican entre sí, en vez de depender de un jefe.</p>
+
+<table>
+  <tr><th style="width:34%;">Rol</th><th style="width:66%;">Responsabilidad</th></tr>
+  <tr><td>Gestión del producto</td><td>Representa al cliente y asegura que se cumplan sus necesidades.</td></tr>
+  <tr class="alt"><td>Gestión del programa</td><td>Controla el calendario, el presupuesto y los riesgos.</td></tr>
+  <tr><td>Desarrollo</td><td>Construye la solución.</td></tr>
+  <tr class="alt"><td>Pruebas</td><td>Encuentra los errores antes de entregar.</td></tr>
+  <tr><td>Experiencia de usuario</td><td>Cuida que el sistema sea fácil de usar.</td></tr>
+  <tr class="alt"><td>Gestión de la entrega (operación)</td><td>Prepara la instalación y el soporte en producción.</td></tr>
+</table>
+
+<h2>1.3 Comparación RUP vs. MSF</h2>
+<table>
+  <tr><th style="width:24%;">Criterio</th><th style="width:38%;">RUP</th><th style="width:38%;">MSF</th></tr>
+  <tr><td><b>Enfoque</b></td><td>Casos de uso, arquitectura y UML.</td><td>Equipo, riesgos y puesta en operación.</td></tr>
+  <tr class="alt"><td><b>Etapas</b></td><td>4 (Inicio, Elaboración, Construcción, Transición).</td><td>5 (Visión, Planificación, Desarrollo, Estabilización, Implantación).</td></tr>
+  <tr><td><b>Documentación</b></td><td>Alta: casos de uso, UML, arquitectura.</td><td>Media: visión, plan y documentación de operación.</td></tr>
+  <tr class="alt"><td><b>Equipo</b></td><td>Roles por disciplina.</td><td>6 roles con igual voz y responsabilidad compartida.</td></tr>
+  <tr><td><b>Riesgo</b></td><td>Se controla en la Elaboración.</td><td>Es el eje central: se revisa en cada hito.</td></tr>
+  <tr class="alt"><td><b>Termina cuando…</b></td><td>El producto se lanza.</td><td>La solución opera en producción.</td></tr>
+</table>
+
+<div class="note"><b>Qué tienen en común:</b> ambos exigen hitos verificables, documentación de decisiones y control de riesgos. Por eso son "pesados" frente a Scrum: están pensados para proyectos con requisitos relativamente estables y necesidad de control formal.</div>
+
+<h2>1.4 RUP y MSF frente a XP y SDD</h2>
+<p>Para ver la diferencia entre un <b>marco de proceso</b> (RUP, MSF), una <b>metodología ágil con prácticas de ingeniería</b> (XP) y una <b>forma de trabajar guiada por especificaciones</b> (SDD), conviene mirar qué aporta cada enfoque y después compararlos punto por punto.</p>
+
+<p><b>XP</b> aporta lo que RUP y MSF no imponen: pruebas automatizadas, programación en parejas, refactorización y entregas muy frecuentes. Es útil cuando el riesgo principal es la <b>calidad del código</b>. <b>SDD</b> aporta lo contrario en el tiempo: primero se escribe la especificación (idea general, reglas y contexto técnico), luego un plan revisable y recién después se construye. Es útil cuando el riesgo es que la IA o el equipo <b>interpreten mal lo que se pidió</b>.</p>
+
+<table>
+  <tr><th style="width:18%;">Criterio</th><th style="width:21%;">RUP</th><th style="width:21%;">MSF</th><th style="width:20%;">XP</th><th style="width:20%;">SDD</th></tr>
+  <tr><td><b>Unidad de trabajo</b></td><td>Iteración</td><td>Hito / versión</td><td>Historia + prueba</td><td>Especificación</td></tr>
+  <tr class="alt"><td><b>Documento central</b></td><td>Casos de uso y UML</td><td>Visión y plan</td><td>Pruebas automatizadas</td><td>Spec + plan</td></tr>
+  <tr><td><b>Cuándo se prueba</b></td><td>En Construcción</td><td>En Estabilización</td><td>Todo el tiempo (TDD)</td><td>Antes de programar</td></tr>
+  <tr class="alt"><td><b>Entrega</b></td><td>Lanzamiento formal</td><td>Operación en producción</td><td>Muy frecuente</td><td>La que define el plan</td></tr>
+  <tr><td><b>Rol del cliente</b></td><td>Al definir casos de uso</td><td>En la visión</td><td>En cada historia</td><td>En la especificación</td></tr>
+  <tr class="alt"><td><b>Fortaleza</b></td><td>Orden y trazabilidad</td><td>Riesgos y operación</td><td>Calidad técnica</td><td>Cero ambigüedad</td></tr>
+</table>
+
+<p><b>Aplicado a BiblioBarrio:</b> RUP y MSF servirían si la biblioteca tuviera un contrato cerrado y requisitos estables; XP si el problema fuera la calidad técnica de un equipo grande; SDD si Marta pudiera especificar todo desde el día uno. Ninguna de esas condiciones se cumple: Marta no ha usado un sistema y descubrirá sus necesidades usándolo. Por eso el modelo elegido para la pregunta 2 es <b>Scrum</b>.</p>
+
+<!-- ================= PREGUNTA 2 ================= -->
+<h1>Pregunta 2 — Modelamiento de software bajo Scrum</h1>
+
+<h2>2.1 Antecedentes del proyecto y trazabilidad</h2>
+<p><b>Cliente:</b> biblioteca comunitaria que funciona en la sede de una junta de vecinos y presta libros a los vecinos del barrio.</p>
+<p><b>Situación actual:</b> los préstamos se anotan a mano en un cuaderno. La encargada, Marta, atiende sola y solo algunas tardes, porque es voluntaria. Los datos provienen de una entrevista simulada con IA, documentada en el Anexo A.</p>
+
+<p><b>Problemas detectados:</b></p>
+<ul>
+  <li>Se presta un libro que ya estaba prestado, porque el cuaderno no muestra el estado de cada libro.</li>
+  <li>No se sabe qué libros hay disponibles sin revisar los estantes.</li>
+  <li>Los atrasos se descubren tarde, cuando otro vecino pide el libro.</li>
+  <li>Si se pierde o se moja el cuaderno, se pierde todo el registro.</li>
+</ul>
+
+<p><b>Solución propuesta:</b> una aplicación web sencilla que registre libros, socios, préstamos y devoluciones, y que muestre la disponibilidad y los atrasos.</p>
+<p><b>Objetivo general:</b> controlar de forma simple los préstamos de la biblioteca, reemplazando el cuaderno.</p>
+<p><b>Objetivos específicos:</b></p>
+<ol>
+  <li>Mantener un registro único de libros y socios.</li>
+  <li>Registrar préstamos y devoluciones con sus fechas.</li>
+  <li>Permitir consultar la disponibilidad de un libro.</li>
+  <li>Identificar los préstamos atrasados.</li>
+</ol>
+
+<table>
+  <tr><th style="width:50%;">Incluye</th><th style="width:50%;">No incluye</th></tr>
+  <tr><td>Registro de libros y socios</td><td>Cobro de multas</td></tr>
+  <tr class="alt"><td>Préstamos y devoluciones</td><td>Reservas de libros</td></tr>
+  <tr><td>Consulta de disponibilidad</td><td>Aplicación móvil nativa</td></tr>
+  <tr class="alt"><td>Lista de préstamos atrasados</td><td>Envío automático de mensajes a los socios</td></tr>
+</table>
+
+<h3>Trazabilidad: cada problema tiene una historia</h3>
+<table>
+  <tr><th style="width:58%;">Problema detectado</th><th style="width:42%;">Historia que lo resuelve</th></tr>
+  <tr><td>Se presta un libro que ya estaba prestado.</td><td>HU-03 · Registrar préstamo</td></tr>
+  <tr class="alt"><td>No se sabe qué libros están disponibles.</td><td>HU-05 · Consultar disponibilidad</td></tr>
+  <tr><td>Los atrasos se descubren tarde.</td><td>HU-06 · Ver préstamos atrasados</td></tr>
+  <tr class="alt"><td>Se pierde el cuaderno y con él todo el registro.</td><td>HU-01, HU-02 y HU-04 (registro digital)</td></tr>
+</table>
+
+<h2>2.2 ¿Por qué Scrum para este caso?</h2>
+<p>Este caso encaja con Scrum porque, a diferencia de un proyecto con requisitos cerrados, <b>Marta no sabe desde el inicio todo lo que necesita</b>: nunca ha usado un sistema y descubrirá qué le sirve al verlo funcionar. Scrum permite entregarle una parte usable cada dos semanas (primero el ciclo completo de préstamo, luego las consultas) y ajustar el resto según su opinión en cada Sprint Review. Además, como Marta solo está algunas tardes, le basta participar en la revisión al final de cada Sprint y no en todo el proceso.</p>
+
+<table>
+  <tr><th style="width:26%;">Alternativa</th><th style="width:74%;">Por qué no se eligió</th></tr>
+  <tr><td><b>Cascada</b></td><td>Exige cerrar todos los requisitos al inicio y entrega al final; Marta no puede esperar meses ni sabe aún qué pedir.</td></tr>
+  <tr class="alt"><td><b>RUP / MSF</b></td><td>Sirven para proyectos con control formal y documentación alta; aquí el equipo es de tres personas y el requisito cambia con el uso.</td></tr>
+  <tr><td><b>XP</b></td><td>Sus prácticas (TDD, parejas) son valiosas, pero no resuelven por sí solas la priorización del negocio ni la entrega incremental.</td></tr>
+  <tr class="alt"><td><b>SDD</b></td><td>Requiere una especificación estable antes de construir; aquí la especificación se descubre con la Product Owner en cada Sprint.</td></tr>
+</table>
+
+<h2>2.3 Roles de Scrum</h2>
+<table>
+  <tr><th style="width:22%;">Rol</th><th style="width:30%;">Persona</th><th style="width:48%;">Por qué</th></tr>
+  <tr><td><b>Product Owner</b></td><td>Marta Rojas, encargada de la biblioteca</td><td>Es quien conoce el problema y decide qué es más urgente.</td></tr>
+  <tr class="alt"><td><b>Scrum Master</b></td><td>Diego Salas</td><td>Organiza las reuniones y quita los obstáculos al equipo.</td></tr>
+  <tr><td><b>Equipo de desarrollo</b></td><td>Camila Fuentes, Tomás Herrera, Valentina Soto</td><td>Tres personas bastan para un sistema pequeño (el rango recomendado es de 3 a 9).</td></tr>
+</table>
+<p class="small">Los nombres del equipo son ficticios, igual que el de la encargada: se usan para que el modelamiento sea concreto.</p>
+
+<h2>2.4 Historias de usuario (formato de tarjeta cerrada)</h2>
+<p>Se usa el formato de <b>tarjeta cerrada</b> visto en clases: frase de valor (COMO / QUIERO / PARA), criterios de aceptación binarios, notas y dependencias fuera de los criterios, e historias derivadas. La estimación es un <b>metadato de la cabecera</b> (escala Fibonacci 1, 2, 3, 5, 8), no un comentario dentro del texto. Se documentan <b>cuatro historias principales</b> (HU-01 a HU-04); las derivadas quedan en el backlog para el Sprint 2.</p>
+
+<div class="note"><b>Elaboración propia:</b> las tarjetas, la estimación y el backlog fueron elaborados por el equipo. Las herramientas de IA se usaron como apoyo para ordenar el formato y detectar criterios faltantes; cada decisión fue revisada y aprobada por los integrantes (ver Anexo C).</div>
+
+<!-- HU-01 -->
+<table class="card">
+  <tr>
+    <td class="head" style="width:68%;">HU-01 · Registrar libro</td>
+    <td class="badges" style="width:32%;">[Estimación: 5] &nbsp; [Valor: Alto]</td>
+  </tr>
+  <tr>
+    <td class="body" colspan="2">
+      <div class="label">Frase de Valor</div>
+      <p class="frase"><b>COMO</b> encargada de la biblioteca, <b>QUIERO</b> registrar un libro nuevo con sus datos, <b>PARA</b> que quede disponible para préstamo sin depender del cuaderno.</p>
+
+      <div class="label">Criterios de Aceptación</div>
+      <p class="crit"><span class="box">☐</span> Obligatorios: título, autor, categoría y código.</p>
+      <p class="crit"><span class="box">☐</span> El código es único; si ya existe, no guarda y muestra "El código ya está registrado".</p>
+      <p class="crit"><span class="box">☐</span> La categoría se elige de una lista; no se escribe a mano.</p>
+      <p class="crit"><span class="box">☐</span> El código no se puede modificar después de guardar.</p>
+      <p class="crit"><span class="box">☐</span> Al guardar, el libro aparece en el listado con estado "Disponible".</p>
+      <p class="crit"><span class="box">☐</span> Si se cancela, no se guarda nada.</p>
+      <p class="crit"><span class="box">☐</span> Avisa de un posible duplicado (mismo título y autor) sin bloquear el guardado.</p>
+
+      <div class="label">Notas &amp; Dependencias</div>
+      <p class="meta"><b>Notas:</b> el código lo asigna la encargada (L-001, L-002…). No se registra precio, stock ni ubicación física. El estado inicial es siempre "Disponible".</p>
+      <p class="meta"><b>Dependencias:</b> listado de libros (HU-05). Si aún no existe, el libro igual se guarda y aparece cuando el listado esté listo.</p>
+      <p class="meta"><b>Historias Derivadas:</b> HU-05 · Consultar disponibilidad.</p>
+    </td>
+  </tr>
+</table>
+
+<!-- HU-02 -->
+<table class="card">
+  <tr>
+    <td class="head" style="width:68%;">HU-02 · Registrar socio</td>
+    <td class="badges" style="width:32%;">[Estimación: 3] &nbsp; [Valor: Alto]</td>
+  </tr>
+  <tr>
+    <td class="body" colspan="2">
+      <div class="label">Frase de Valor</div>
+      <p class="frase"><b>COMO</b> encargada de la biblioteca, <b>QUIERO</b> registrar a un vecino como socio con sus datos, <b>PARA</b> poder prestarle libros y saber a quién debo pedirlos de vuelta.</p>
+
+      <div class="label">Criterios de Aceptación</div>
+      <p class="crit"><span class="box">☐</span> Obligatorios: nombre completo, RUT, teléfono y dirección.</p>
+      <p class="crit"><span class="box">☐</span> El RUT se valida con módulo 11; si el dígito verificador no corresponde, no guarda y muestra "RUT inválido".</p>
+      <p class="crit"><span class="box">☐</span> El RUT no puede repetirse; si ya existe, no guarda y muestra "El socio ya está registrado".</p>
+      <p class="crit"><span class="box">☐</span> El teléfono debe tener exactamente 9 dígitos; si no, no guarda y muestra el error en ese campo.</p>
+      <p class="crit"><span class="box">☐</span> El nombre solo acepta letras, tildes, ñ, espacios y guion; no acepta números.</p>
+      <p class="crit"><span class="box">☐</span> Al guardar, el socio aparece en el listado con estado "Activo" y 0 préstamos.</p>
+      <p class="crit"><span class="box">☐</span> Si se cancela, no se guarda nada.</p>
+
+      <div class="label">Notas &amp; Dependencias</div>
+      <p class="meta"><b>Notas:</b> la dirección es texto libre; no se valida contra un mapa. No se registra correo electrónico ni fecha de nacimiento (fuera de alcance). Un socio dado de baja no se elimina: se marca "Inactivo" (esa acción es de otra historia).</p>
+      <p class="meta"><b>Dependencias:</b> ninguna. Es una historia independiente.</p>
+      <p class="meta"><b>Historias Derivadas:</b> —</p>
+    </td>
+  </tr>
+</table>
+
+<!-- HU-03 -->
+<table class="card">
+  <tr>
+    <td class="head" style="width:68%;">HU-03 · Registrar préstamo</td>
+    <td class="badges" style="width:32%;">[Estimación: 5] &nbsp; [Valor: Alto]</td>
+  </tr>
+  <tr>
+    <td class="body" colspan="2">
+      <div class="label">Frase de Valor</div>
+      <p class="frase"><b>COMO</b> encargada de la biblioteca, <b>QUIERO</b> registrar el préstamo de un libro a un socio, <b>PARA</b> saber quién lo tiene y cuándo debe devolverlo.</p>
+
+      <div class="label">Criterios de Aceptación</div>
+      <p class="crit"><span class="box">☐</span> Obligatorios: código del libro y RUT del socio.</p>
+      <p class="crit"><span class="box">☐</span> Solo se prestan libros en estado "Disponible".</p>
+      <p class="crit"><span class="box">☐</span> Si el libro está "Prestado", no guarda y muestra "El libro no está disponible".</p>
+      <p class="crit"><span class="box">☐</span> Un socio con 3 préstamos activos no puede recibir otro; muestra "El socio alcanzó el límite de 3 libros".</p>
+      <p class="crit"><span class="box">☐</span> La fecha de préstamo es la del día y no se escribe a mano.</p>
+      <p class="crit"><span class="box">☐</span> La fecha de devolución se calcula automáticamente a 14 días y se muestra antes de confirmar.</p>
+      <p class="crit"><span class="box">☐</span> Al guardar, el libro pasa a "Prestado" y el préstamo aparece en los préstamos activos del socio.</p>
+      <p class="crit"><span class="box">☐</span> Si se cancela, no se guarda nada y el libro sigue "Disponible".</p>
+
+      <div class="label">Notas &amp; Dependencias</div>
+      <p class="meta"><b>Notas:</b> el máximo de 3 libros y el plazo de 14 días son reglas que indicó Marta (Anexo A). No se cobran multas. Los 14 días son corridos, no hábiles.</p>
+      <p class="meta"><b>Dependencias:</b> HU-01 (debe existir el libro) y HU-02 (debe existir el socio).</p>
+      <p class="meta"><b>Historias Derivadas:</b> HU-06 · Ver préstamos atrasados.</p>
+    </td>
+  </tr>
+</table>
+
+<!-- HU-04 -->
+<table class="card">
+  <tr>
+    <td class="head" style="width:68%;">HU-04 · Registrar devolución</td>
+    <td class="badges" style="width:32%;">[Estimación: 3] &nbsp; [Valor: Alto]</td>
+  </tr>
+  <tr>
+    <td class="body" colspan="2">
+      <div class="label">Frase de Valor</div>
+      <p class="frase"><b>COMO</b> encargada de la biblioteca, <b>QUIERO</b> registrar la devolución de un libro, <b>PARA</b> que vuelva a estar disponible para otro vecino.</p>
+
+      <div class="label">Criterios de Aceptación</div>
+      <p class="crit"><span class="box">☐</span> Obligatorios: código del libro y RUT del socio.</p>
+      <p class="crit"><span class="box">☐</span> Solo se aceptan devoluciones de préstamos activos.</p>
+      <p class="crit"><span class="box">☐</span> Si no hay préstamo activo, no guarda y muestra "No hay un préstamo activo para ese libro".</p>
+      <p class="crit"><span class="box">☐</span> La fecha de devolución es la del día y no se puede modificar.</p>
+      <p class="crit"><span class="box">☐</span> Al guardar, el libro vuelve a "Disponible" y el préstamo pasa a "Cerrado".</p>
+      <p class="crit"><span class="box">☐</span> El préstamo cerrado deja de contar para el límite de 3 libros del socio.</p>
+      <p class="crit"><span class="box">☐</span> Si se cancela, no se guarda nada y el préstamo sigue activo.</p>
+      <p class="crit"><span class="box">☐</span> Si la devolución es después del plazo, se registra igual y se marca "Atrasado".</p>
+
+      <div class="label">Notas &amp; Dependencias</div>
+      <p class="meta"><b>Notas:</b> los daños o la pérdida del libro no se registran en esta historia (fuera de alcance). No se recalcula el plazo ni se generan multas.</p>
+      <p class="meta"><b>Dependencias:</b> HU-03 (debe existir un préstamo activo).</p>
+      <p class="meta"><b>Historias Derivadas:</b> HU-06 · Ver préstamos atrasados.</p>
+    </td>
+  </tr>
+</table>
+
+<h3>2.4.1 Historias derivadas (backlog del Sprint 2)</h3>
+<p>Estas historias <b>no se construyen en el Sprint 1</b>: nacen de las principales y quedan en el Product Backlog. Se documentan en formato reducido para mantener la trazabilidad.</p>
+
+<table class="card">
+  <tr>
+    <td class="head" style="width:68%;">HU-05 · Consultar disponibilidad</td>
+    <td class="badges" style="width:32%;">[Estimación: 2] &nbsp; [Valor: Medio]</td>
+  </tr>
+  <tr>
+    <td class="body" colspan="2">
+      <div class="label">Frase de Valor</div>
+      <p class="frase"><b>COMO</b> socio de la biblioteca, <b>QUIERO</b> consultar si un libro está disponible, <b>PARA</b> no ir a la biblioteca en vano.</p>
+      <div class="label">Criterios de Aceptación</div>
+      <p class="crit"><span class="box">☐</span> Se busca por título o autor, sin distinguir mayúsculas ni tildes.</p>
+      <p class="crit"><span class="box">☐</span> Se muestra "Disponible" o "Prestado" en cada resultado.</p>
+      <p class="crit"><span class="box">☐</span> No se muestra el nombre ni el RUT de quien tiene el libro.</p>
+      <p class="crit"><span class="box">☐</span> Si no hay resultados, muestra "No se encontraron libros".</p>
+      <div class="label">Notas &amp; Dependencias</div>
+      <p class="meta"><b>Notas:</b> es una vista de solo lectura; no permite prestar ni reservar. <b>Dependencia:</b> HU-01 (libros registrados). <b>Derivada de:</b> HU-01.</p>
+    </td>
+  </tr>
+</table>
+
+<table class="card">
+  <tr>
+    <td class="head" style="width:68%;">HU-06 · Ver préstamos atrasados</td>
+    <td class="badges" style="width:32%;">[Estimación: 3] &nbsp; [Valor: Medio]</td>
+  </tr>
+  <tr>
+    <td class="body" colspan="2">
+      <div class="label">Frase de Valor</div>
+      <p class="frase"><b>COMO</b> encargada de la biblioteca, <b>QUIERO</b> ver los préstamos atrasados, <b>PARA</b> avisar a los socios a tiempo y recuperar los libros.</p>
+      <div class="label">Criterios de Aceptación</div>
+      <p class="crit"><span class="box">☐</span> Solo lista préstamos activos con fecha de devolución anterior a hoy.</p>
+      <p class="crit"><span class="box">☐</span> Muestra código del libro, título, nombre y teléfono del socio, y días de atraso.</p>
+      <p class="crit"><span class="box">☐</span> Ordena del atraso más antiguo al más reciente.</p>
+      <p class="crit"><span class="box">☐</span> Un préstamo devuelto desaparece de la lista el mismo día.</p>
+      <p class="crit"><span class="box">☐</span> No envía mensajes automáticamente: solo muestra la información.</p>
+      <div class="label">Notas &amp; Dependencias</div>
+      <p class="meta"><b>Notas:</b> el aviso lo hace Marta por teléfono; el envío automático está fuera de alcance. <b>Dependencia:</b> HU-03 y HU-04. <b>Derivada de:</b> HU-03.</p>
+    </td>
+  </tr>
+</table>
+
+<h2>2.5 Product Backlog y estimación</h2>
+<p>Las historias se ordenan según su <b>valor para Marta</b> y según qué necesita existir antes (no se puede prestar sin libros ni socios). Para estimar se usa <b>Planning Poker</b>: cada integrante elige en secreto una carta con su estimación y luego todos la muestran al mismo tiempo. Si los valores son muy distintos, quienes eligieron el mayor y el menor explican su razón y se vuelve a votar hasta llegar a un acuerdo. Así se evita que una sola persona influya en el resto.</p>
+
+<table>
+  <tr><th style="width:8%;">ID</th><th style="width:34%;">Historia</th><th style="width:11%;">Valor</th><th style="width:11%;">Puntos</th><th style="width:11%;">Sprint</th><th style="width:25%;">Depende de</th></tr>
+  <tr><td>HU-01</td><td>Registrar libro</td><td>Alto</td><td>5</td><td>1</td><td>—</td></tr>
+  <tr class="alt"><td>HU-02</td><td>Registrar socio</td><td>Alto</td><td>3</td><td>1</td><td>—</td></tr>
+  <tr><td>HU-03</td><td>Registrar préstamo</td><td>Alto</td><td>5</td><td>1</td><td>HU-01, HU-02</td></tr>
+  <tr class="alt"><td>HU-04</td><td>Registrar devolución</td><td>Alto</td><td>3</td><td>1</td><td>HU-03</td></tr>
+  <tr><td>HU-05</td><td>Consultar disponibilidad</td><td>Medio</td><td>2</td><td>2</td><td>HU-01</td></tr>
+  <tr class="alt"><td>HU-06</td><td>Ver préstamos atrasados</td><td>Medio</td><td>3</td><td>2</td><td>HU-03, HU-04</td></tr>
+  <tr><td colspan="3"><b>Total</b></td><td><b>21</b></td><td colspan="2"></td></tr>
+</table>
+
+<h2>2.6 Planificación de los Sprints y Burndown</h2>
+<p>Cada Sprint dura <b>2 semanas</b> (10 días hábiles), la duración más común vista en clases. La capacidad estimada del equipo es de <b>16 puntos por Sprint</b> (8 por semana), lo que deja margen para los cambios que pida Marta en la Review.</p>
+
+<table>
+  <tr><th style="width:13%;">Sprint</th><th style="width:17%;">Semanas</th><th style="width:34%;">Objetivo</th><th style="width:22%;">Historias</th><th style="width:14%;">Puntos</th></tr>
+  <tr><td><b>Sprint 1</b></td><td>1–2</td><td>Reemplazar el cuaderno en el <b>ciclo completo</b> de préstamo: registrar libro, socio, préstamo y devolución.</td><td>HU-01, HU-02, HU-03, HU-04</td><td>16</td></tr>
+  <tr class="alt"><td><b>Sprint 2</b></td><td>3–4</td><td>Responder consultas <b>sin revisar los estantes</b>: disponibilidad y atrasos.</td><td>HU-05, HU-06</td><td>5</td></tr>
+</table>
+
+<p><b>Por qué la devolución va en el Sprint 1:</b> si el Sprint 1 terminara sin HU-04, Marta podría prestar pero no devolver, y seguiría usando el cuaderno para cerrar los préstamos. Al incluirla, el Sprint 1 entrega un <b>corte vertical completo</b>: al final de la semana 2 la biblioteca funciona de punta a punta sin el cuaderno. El Sprint 2 queda con holgura para las mejoras que pida en la Review.</p>
+
+<h3>Burndown estimado del Sprint 1</h3>
+<p>El gráfico Burndown muestra cuántos puntos faltan por terminar cada día del Sprint. Se planifica terminar los 16 puntos de forma pareja durante los 10 días hábiles.</p>
+
+<table>
+  <tr><th style="width:22%;">Día</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr>
+  <tr><td><b>Puntos pendientes (ideal)</b></td><td>16</td><td>13</td><td>10</td><td>6</td><td>3</td><td>0</td></tr>
+</table>
+<p class="small">Valores planificados, de elaboración propia.</p>
+
+<div class="note"><b>Resultado esperado de la Sprint Review del Sprint 1:</b> Marta prueba el sistema. Como en la consulta con IA se mencionó que muchas veces se trabaja solo con el celular y que los programas suelen estar "mal pensados" para bibliotecas pequeñas (Anexo B), esperamos que pida pantallas más simples y que funcionen bien en el celular. Ese cambio se agrega al Product Backlog y se hace en el Sprint 2, sin rehacer el plan completo. Esa capacidad de adaptarse es, justamente, la razón por la que se eligió Scrum.</div>
+
+<h2>2.7 Sprint Backlog</h2>
+<p><b>Sprint 1 — metas diarias por historia:</b></p>
+<table>
+  <tr><th style="width:12%;">Historia</th><th style="width:88%;">Tareas</th></tr>
+  <tr><td><b>HU-01</b></td><td>Crear tabla de libros · Formulario · Validar código único · Aviso de duplicado · Probar</td></tr>
+  <tr class="alt"><td><b>HU-02</b></td><td>Crear tabla de socios · Formulario · Validar RUT (módulo 11) · Validar teléfono · Probar</td></tr>
+  <tr><td><b>HU-03</b></td><td>Crear tabla de préstamos · Validar disponibilidad · Aplicar límite de 3 · Calcular fecha +14 · Probar</td></tr>
+  <tr class="alt"><td><b>HU-04</b></td><td>Buscar préstamo activo · Cerrar préstamo · Cambiar estado del libro · Marcar atraso · Probar</td></tr>
+</table>
+
+<p><b>Sprint 2 — metas diarias por historia:</b></p>
+<table>
+  <tr><th style="width:12%;">Historia</th><th style="width:88%;">Tareas</th></tr>
+  <tr><td><b>HU-05</b></td><td>Pantalla de búsqueda · Filtro por título o autor · Mostrar estado sin datos del socio · Probar</td></tr>
+  <tr class="alt"><td><b>HU-06</b></td><td>Calcular días de atraso · Ordenar por antigüedad · Incluir teléfono del socio · Probar</td></tr>
+</table>
+
+<h2>2.8 Eventos de Scrum</h2>
+<table>
+  <tr><th style="width:25%;">Evento</th><th style="width:30%;">Cuándo</th><th style="width:45%;">Para qué</th></tr>
+  <tr><td><b>Sprint Planning</b></td><td>Primer día del Sprint (2 h)</td><td>Elegir las historias y dividirlas en tareas.</td></tr>
+  <tr class="alt"><td><b>Daily Scrum</b></td><td>Todos los días (15 min)</td><td>Qué hice, qué haré y qué me impide avanzar.</td></tr>
+  <tr><td><b>Sprint Review</b></td><td>Último día del Sprint (1 h)</td><td>Mostrar a Marta lo construido y recibir su opinión.</td></tr>
+  <tr class="alt"><td><b>Retrospectiva</b></td><td>Después de la Review (45 min)</td><td>Qué mejorar en el siguiente Sprint.</td></tr>
+</table>
+
+<h2>2.9 Definition of Done (DoD)</h2>
+<p>Una historia está terminada cuando cumple <b>todo</b> lo siguiente:</p>
+<ul>
+  <li>☐ Todos los criterios de aceptación pasan con datos reales (no "casi").</li>
+  <li>☐ Se ejecutaron las pruebas unitarias y funcionales.</li>
+  <li>☐ El código está integrado y revisado por otro integrante.</li>
+  <li>☐ No quedan pendientes de alcance ni dependencias sin resolver.</li>
+  <li>☐ La documentación o el inventario quedó actualizado.</li>
+  <li>☐ Marta puede completar la tarea sola, de principio a fin.</li>
+  <li>☐ Marta aceptó la historia en la Sprint Review.</li>
+</ul>
+
+<h2>2.10 Riesgos y mitigación</h2>
+<p>Los riesgos salen de una segunda consulta a la IA sobre los problemas que suelen tener los voluntarios de bibliotecas con la tecnología (Anexo B).</p>
+<table>
+  <tr><th style="width:48%;">Riesgo</th><th style="width:52%;">Cómo se enfrenta</th></tr>
+  <tr><td>Poca experiencia con computadores: un sistema complicado hace que se vuelva al cuaderno.</td><td>Pantallas simples, con pocos botones, y una capacitación corta al final del Sprint 1.</td></tr>
+  <tr class="alt"><td>No hay computador en la biblioteca o es viejo; a veces solo se usa el celular.</td><td>Aplicación web liviana que funcione desde el navegador del celular.</td></tr>
+  <tr><td>Internet inestable.</td><td>Guardar los datos en el equipo y sincronizar cuando vuelva la conexión.</td></tr>
+  <tr class="alt"><td>Sin presupuesto para programas o suscripciones.</td><td>Usar herramientas y alojamiento gratuitos.</td></tr>
+  <tr><td>Miedo a perder la información (igual que con el cuaderno).</td><td>Respaldo automático diario.</td></tr>
+  <tr class="alt"><td>Rotación de voluntarios: el que llega no sabe usar el sistema.</td><td>Un manual corto de una página dentro del sistema.</td></tr>
+  <tr><td>Marta no puede asistir a una Sprint Review.</td><td>Grabar una demostración corta para que la vea cuando pueda.</td></tr>
+</table>
+
+<h2>2.11 Conclusión</h2>
+<p>RUP y MSF ordenan el desarrollo en etapas con hitos y sirven cuando se necesita controlar riesgos y documentar. Para BiblioBarrio, Scrum es más adecuado porque la encargada no conoce de antemano todo lo que necesita y puede ir validando el sistema cada dos semanas. Con el Sprint 1 la biblioteca deja de depender del cuaderno en el ciclo completo de préstamo; con el Sprint 2, Marta y los vecinos ganan consultas que hoy obligan a revisar los estantes. La principal debilidad es que el modelo depende de que la Product Owner participe en las revisiones; por eso los Sprints son cortos, con objetivos simples y con una demo grabada como respaldo.</p>
+
+<!-- ================= ANEXOS ================= -->
+<h1 class="pb">Anexos</h1>
+
+<h2>Anexo A — Entrevista simulada con IA (Claude)</h2>
+<p>Como no se contó con una biblioteca real, la entrevista con la encargada se simuló usando <b>Claude</b>. Con sus respuestas se definieron la situación actual, los problemas y las reglas del negocio.</p>
+<p><b>Pregunta realizada:</b> <i>"Simula que eres Marta, encargada voluntaria de una biblioteca comunitaria de barrio que anota los préstamos en un cuaderno. Responde: ¿cómo prestas los libros hoy?, ¿qué problemas tienes?, ¿cuántos libros puede llevar un vecino y por cuánto tiempo?"</i></p>
+<p><b>Respuesta obtenida (resumen):</b></p>
+<ul>
+  <li>Atiende sola, algunas tardes a la semana, y anota en un cuaderno el nombre del vecino, el libro y la fecha.</li>
+  <li>A veces presta un libro que ya estaba prestado porque no revisa todo el cuaderno.</li>
+  <li>Los vecinos llegan a buscar un libro y no está.</li>
+  <li>Se entera de los atrasos solo cuando alguien pide un libro que no ha vuelto.</li>
+  <li>Tiene miedo de perder el cuaderno.</li>
+  <li>Cada vecino puede llevar hasta 3 libros por 14 días.</li>
+</ul>
+<p><b>Cómo se usó:</b> las reglas de 3 libros y 14 días se transformaron en criterios de HU-03; el miedo a perder el cuaderno justifica el registro digital de HU-01, HU-02 y HU-04; los atrasos y la disponibilidad se convirtieron en HU-06 y HU-05.</p>
+
+<h2>Anexo B — Problemas de los voluntarios con la tecnología (consulta con IA)</h2>
+<p>Para identificar los riesgos del proyecto se hizo una segunda consulta a Claude, siguiendo con la misma simulación.</p>
+<p><b>Pregunta realizada:</b> <i>¿Qué problemas suelen tener los voluntarios de bibliotecas con la tecnología?</i></p>
+<p><b>Respuesta obtenida (resumen):</b> poca experiencia con computadores, falta de equipos (a veces solo el celular), internet inestable, poco tiempo para aprender, rotación de voluntarios, falta de presupuesto, miedo a perder la información y programas pensados para bibliotecas grandes.</p>
+<p><b>Cómo se usó:</b> con estas respuestas se definieron los riesgos de la sección 2.10 y el cambio esperado en la Sprint Review del Sprint 1 (pantallas simples y uso desde el celular).</p>
+
+<h2>Anexo C — Uso de Claude Code y OpenCode</h2>
+<p>El modelamiento se elaboró con apoyo de dos herramientas de IA, siempre con revisión humana. La tabla resume para qué se usó cada una y cómo se verificó su resultado.</p>
+<table>
+  <tr><th style="width:18%;">Herramienta</th><th style="width:34%;">Uso en este trabajo</th><th style="width:26%;">Resultado</th><th style="width:22%;">Verificación</th></tr>
+  <tr><td><b>Claude</b> (chat)</td><td>Entrevista simulada con Marta y lluvia de ideas de problemas y reglas del negocio.</td><td>Problemas, reglas de 3 libros y 14 días (Anexo A).</td><td>Se contrastó con el alcance y se aprobó en equipo.</td></tr>
+  <tr class="alt"><td><b>Claude Code</b> (CLI)</td><td>Revisión del formato de las tarjetas y detección de criterios faltantes (cancelar, duplicados, fechas automáticas).</td><td>Criterios 6–8 por historia y notas separadas de los criterios.</td><td>Cada criterio se probó con la pregunta "¿se responde sí o no?".</td></tr>
+  <tr><td><b>OpenCode</b> (modo Plan)</td><td>Ordenar el backlog, revisar dependencias y detectar que la devolución debía ir en el Sprint 1.</td><td>Plan de sprints y burndown de 16 puntos.</td><td>El equipo revisó el plan antes de construir.</td></tr>
+  <tr class="alt"><td><b>OpenCode</b> (modo Build)</td><td>Aplicar el formato de tarjeta cerrada y maquetar el borrador con el contenido definido por el equipo.</td><td>Documento final en HTML, Word y PDF.</td><td>Revisión línea por línea y ajustes manuales.</td></tr>
+</table>
+
+<h3>Prompt usado con Claude Code</h3>
+<div class="note"><i>"Actúa como analista Scrum. Revisa estas 4 historias de usuario y devuelve una tabla con: criterios de aceptación faltantes, criterios que no se pueden responder con sí o no, y notas que deberían ir en Notas &amp; Dependencias. No reescribas las historias completas; solo indica qué falta."</i></div>
+
+<h3>Prompt usado con OpenCode (modo Plan)</h3>
+<div class="note"><i>"Lee las 4 tarjetas y el backlog de BiblioBarrio. Propón el orden de los Sprints considerando dependencias y valor para la Product Owner. Indica qué historia debe ir primero para que el ciclo de préstamo quede completo. No escribas código todavía."</i></div>
+
+<p class="small"><b>Nota:</b> las capturas de pantalla de ambas sesiones se adjuntan en el portafolio (punto 3 de la prueba).</p>
+
+<h2>Anexo D — Checklist de entrega</h2>
+<ol>
+  <li><b>Pregunta 1:</b> resumen de las etapas de RUP y MSF + comparación con XP y SDD (sección 1 de este documento).</li>
+  <li><b>Pregunta 2:</b> modelamiento Scrum de BiblioBarrio con 4 historias en formato de tarjeta cerrada, backlog, sprints y DoD (sección 2 de este documento).</li>
+  <li><b>Portafolios:</b> carpeta del portafolio / vault de Obsidian.</li>
+  <li><b>Autoevaluación:</b> formulario de autoevaluación.</li>
+  <li><b>Coevaluación:</b> formulario de coevaluación.</li>
+</ol>
+
+<p class="small" style="margin-top:14pt;">Fin del documento.</p>
+
+</body>
+</html>
